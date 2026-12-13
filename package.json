@@ -6,6 +6,8 @@
   "description": "Enterprise Real Estate Brokerage Transaction Management Platform (Zero-Java Polyglot Monorepo)",
   "scripts": {
     "dev": "node scripts/dev-local.mjs",
+    "codegen": "node scripts/codegen.mjs",
+    "codegen:check": "node scripts/codegen.mjs --check",
     "verify:contracts": "node tests/contract/verify_contracts.mjs",
     "test:node": "node --test services/identity-node/tests/*.test.js services/compliance-node/tests/*.test.js services/commission-node/tests/*.test.js platform/gateway/tests/*.test.js",
     "dev:ui": "npm --prefix apps/web-hydra run dev",

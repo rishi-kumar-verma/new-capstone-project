@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: brokerflow-nexus-pod
+  labels:
+    app: brokerflow-nexus
+spec:
+  containers:
+    - name: postgres
+      image: postgres:16-alpine
+      ports:
+        - containerPort: 5432
+          hostPort: 5432
+      env:
+        - name: POSTGRES_USER
+          value: brokerflow
+        - name: POSTGRES_PASSWORD
+          value: brokerflow_dev_secret
+    - name: api-gateway
+      image: localhost/brokerflow-api-gateway:latest
+      ports:
+        - containerPort: 8080
+          hostPort: 8080
+    - name: web-server
+      image: localhost/brokerflow-web-server:latest
+      ports:
+        - containerPort: 4000
+          hostPort: 4000
+

@@ -17,8 +17,8 @@ const processes = [
     env: { PYTHONPATH: '.' }
   },
   { name: 'commission-node', cmd: 'node', args: ['services/commission-node/src/server.js'], env: { PORT: '5006' } },
-  { name: 'api-gateway', cmd: 'node', args: ['platform/gateway/src/server.js'], env: { PORT: '8080' } },
-  { name: 'web-server-koa', cmd: 'node', args: ['apps/web-server/src/server.js'], env: { PORT: '4000', GATEWAY_URL: 'http://127.0.0.1:8080' } }
+  { name: 'api-gateway', cmd: 'node', args: ['platform/gateway/src/server.js'], env: { PORT: '8088' } },
+  { name: 'web-server-koa', cmd: 'node', args: ['apps/web-server/src/server.js'], env: { PORT: '4000', GATEWAY_URL: 'http://127.0.0.1:8088' } }
 ];
 
 if (hasGo) {
