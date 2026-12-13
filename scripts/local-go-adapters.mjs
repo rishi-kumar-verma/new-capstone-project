@@ -91,6 +91,12 @@ export function startTransactionAdapter(port = 5002) {
       milestones.unshift(...createdMs);
       return send(res, 201, { transaction: tx, milestones: createdMs });
     }
+    const txGet = url.pathname.match(/^\/transactions\/([^/]+)$/);
+    if (req.method === 'GET' && txGet) {
+      const tx = transactions.find((t) => t.id === txGet[1]);
+      if (!tx) return send(res, 404, { error: 'transaction not found' });
+      return send(res, 200, { transaction: tx, milestones: milestones.filter((m) => m.transactionId === tx.id) });
+    }
     if (req.method === 'GET' && url.pathname === '/milestones') {
       return send(res, 200, { items: milestones });
     }
@@ -123,6 +129,10 @@ export function startPropertyAdapter(port = 5004) {
     { id: '77777777-7777-7777-7777-777777777701', mlsNumber: 'MLS-884120', streetAddress: '2140 Pacific Heights Blvd', city: 'San Francisco', state: 'CA', postalCode: '94115', propertyType: 'Single Family', bedrooms: 4, bathrooms: 3.5, squareFeet: 3150, listingPrice: 2450000, status: 'UNDER_CONTRACT' },
     { id: '77777777-7777-7777-7777-777777777702', mlsNumber: 'MLS-992310', streetAddress: '455 Mercer Street Apt 8B', city: 'New York', state: 'NY', postalCode: '10013', propertyType: 'Condominium', bedrooms: 2, bathrooms: 2.0, squareFeet: 1680, listingPrice: 1890000, status: 'ACTIVE' }
   ];
+  const listings = [
+    { id: '88888888-8888-8888-8888-888888888801', propertyId: '77777777-7777-7777-7777-777777777701', listingAgentId: '55555555-5555-5555-5555-555555555501', listDate: '2026-11-01', expirationDate: '2027-05-01', status: 'UNDER_CONTRACT' },
+    { id: '88888888-8888-8888-8888-888888888802', propertyId: '77777777-7777-7777-7777-777777777702', listingAgentId: '55555555-5555-5555-5555-555555555502', listDate: '2026-11-15', expirationDate: '2027-05-15', status: 'ACTIVE' }
+  ];
   const offers = [
     { id: 'o1', listingId: '88888888-8888-8888-8888-888888888802', propertyId: '77777777-7777-7777-7777-777777777702', streetAddress: '455 Mercer Street Apt 8B', buyerName: 'Evelyn Park', offerAmount: 1875000, status: 'SUBMITTED', submittedAt: new Date().toISOString() }
   ];
@@ -149,6 +159,20 @@ export function startPropertyAdapter(port = 5004) {
       };
       properties.unshift(p);
       return send(res, 201, p);
+    }
+    if (req.method === 'GET' && url.pathname === '/listings') return send(res, 200, { items: listings, count: listings.length });
+    if (req.method === 'POST' && url.pathname === '/listings') {
+      const body = await readBody(req);
+      const l = {
+        id: crypto.randomUUID(),
+        propertyId: body.propertyId,
+        listingAgentId: body.listingAgentId || '55555555-5555-5555-5555-555555555501',
+        listDate: new Date().toISOString().slice(0, 10),
+        expirationDate: body.expirationDate || '2027-06-30',
+        status: 'ACTIVE'
+      };
+      listings.unshift(l);
+      return send(res, 201, l);
     }
     if (req.method === 'GET' && url.pathname === '/offers') return send(res, 200, { items: offers });
     if (req.method === 'POST' && url.pathname === '/offers') {

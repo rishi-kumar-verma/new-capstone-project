@@ -1,0 +1,141 @@
+{
+  "executedAt": "2026-12-13T06:23:42.040Z",
+  "baseUrl": "http://127.0.0.1:4000",
+  "totalSteps": 19,
+  "passed": 19,
+  "results": [
+    {
+      "step": 1,
+      "name": "Onboard Agent (Office Manager)",
+      "status": "PASSED",
+      "durationMs": 29,
+      "detail": "agentId=f8a52247-0836-453f-ab95-8f16159711c5"
+    },
+    {
+      "step": 2,
+      "name": "Register & Verify License (Office Manager)",
+      "status": "PASSED",
+      "durationMs": 26,
+      "detail": "license=CA-DRE-021438 (ACTIVE)"
+    },
+    {
+      "step": 3,
+      "name": "Register Property (Agent)",
+      "status": "PASSED",
+      "durationMs": 23,
+      "detail": "MLS-350157 (101 Lombard Street)"
+    },
+    {
+      "step": 4,
+      "name": "Publish Listing (Agent)",
+      "status": "PASSED",
+      "durationMs": 14,
+      "detail": "listingId=a9b28ddb-532b-4bc2-820e-640e94038450 (ACTIVE)"
+    },
+    {
+      "step": 5,
+      "name": "Receive Buyer Offer (Agent)",
+      "status": "PASSED",
+      "durationMs": 42,
+      "detail": "offerId=230c7ced-a1f7-4e4a-b631-fa10af4670fe ($2,450,000)"
+    },
+    {
+      "step": 6,
+      "name": "Accept Offer (Agent)",
+      "status": "PASSED",
+      "durationMs": 10,
+      "detail": "offer status=ACCEPTED"
+    },
+    {
+      "step": 7,
+      "name": "Create Transaction (Transaction Coordinator)",
+      "status": "PASSED",
+      "durationMs": 17,
+      "detail": "TX-2026-0003 (3 milestones)"
+    },
+    {
+      "step": 8,
+      "name": "Complete Milestones & Verify Close Gate (TC)",
+      "status": "PASSED",
+      "durationMs": 48,
+      "detail": "Blocked premature close (409), then completed 3 milestones"
+    },
+    {
+      "step": 9,
+      "name": "Assign Partner, Test Chaos 503 & Idempotent Callback (TC)",
+      "status": "PASSED",
+      "durationMs": 221,
+      "detail": "Chaos 503 verified, callback idempotentReplay=true"
+    },
+    {
+      "step": 10,
+      "name": "Upload Versioned Compliance Documents (TC)",
+      "status": "PASSED",
+      "durationMs": 36,
+      "detail": "Uploaded v1 & v2 (SHA-256 a462565cbf9e...)"
+    },
+    {
+      "step": 11,
+      "name": "Generate & Complete Compliance Checklist (Compliance Broker)",
+      "status": "PASSED",
+      "durationMs": 58,
+      "detail": "4/4 checklist items completed (premature review blocked with 409)"
+    },
+    {
+      "step": 12,
+      "name": "Complete E-Sign Workflow (Agent)",
+      "status": "PASSED",
+      "durationMs": 17,
+      "detail": "2/2 documents SIGNED"
+    },
+    {
+      "step": 13,
+      "name": "Perform Broker Compliance Review (Compliance Broker)",
+      "status": "PASSED",
+      "durationMs": 12,
+      "detail": "RBAC 403 verified for TC; Broker approved reviewId=014c3fc9-d97f-4c27-9cb0-be7b6afbabf4"
+    },
+    {
+      "step": 14,
+      "name": "Close Transaction (Transaction Coordinator)",
+      "status": "PASSED",
+      "durationMs": 7,
+      "detail": "TX-2026-0003 status=CLOSED"
+    },
+    {
+      "step": 15,
+      "name": "Calculate Deterministic Commission (Finance User)",
+      "status": "PASSED",
+      "durationMs": 19,
+      "detail": "Gross=$61,250 -> Brokerage=$12,250, Net Agent=$48,750"
+    },
+    {
+      "step": 16,
+      "name": "Execute Maker-Checker Payout Workflow (Finance User)",
+      "status": "PASSED",
+      "durationMs": 25,
+      "detail": "Maker-checker 409 + RBAC 403 verified; Approved ref=PAY-47CAE9FE"
+    },
+    {
+      "step": 17,
+      "name": "Verify Payout Ledger (Finance User)",
+      "status": "PASSED",
+      "durationMs": 7,
+      "detail": "Verified PAY-47CAE9FE ($48,750) in ledger"
+    },
+    {
+      "step": 18,
+      "name": "Verify Immutable Audit Trail (Compliance Broker)",
+      "status": "PASSED",
+      "durationMs": 7,
+      "detail": "5 audit events verified (COMPLIANCE_APPROVED, ESIGN_COMPLETED, DOCUMENT_UPLOADED)"
+    },
+    {
+      "step": 19,
+      "name": "Verify Correlation IDs & All 7 Services Healthy (Admin)",
+      "status": "PASSED",
+      "durationMs": 10,
+      "detail": "7/7 microservices HEALTHY, X-Correlation-Id=e2e-1797143022030-055ea9"
+    }
+  ]
+}
