@@ -1,0 +1,13 @@
+replicaCount: 2
+imagePullPolicy: IfNotPresent
+
+services:
+  gatewayPort: 8080
+  webPort: 4000
+  identityPort: 5001
+  transactionPort: 5002
+  compliancePort: 5003
+  propertyPort: 5004
+  partnerPort: 5005
+  commissionPort: 5006
+  backofficePort: 5007

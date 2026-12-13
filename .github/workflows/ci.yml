@@ -1,0 +1,67 @@
+name: BrokerFlow Nexus CI (Zero-Java Polyglot)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  contract-and-zero-java-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify Zero-Java & Thrift IDLs
+        run: node tests/contract/verify_contracts.mjs
+
+  go-services:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [transaction-go, property-go, backoffice-go]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - name: Test Go Service
+        working-directory: services/${{ matrix.service }}
+        run: go test -v -cover ./...
+
+  node-services:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        dir: [services/identity-node, services/compliance-node, services/commission-node, platform/gateway, apps/web-server]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install & Test
+        working-directory: ${{ matrix.dir }}
+        run: npm install && npm test
+
+  python-partner-service:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install & Pytest
+        working-directory: services/partner-python
+        run: pip install -r requirements.txt && pytest -v
+
+  web-hydra-frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build & Vitest
+        working-directory: apps/web-hydra
+        run: npm install && npm test && npm run build

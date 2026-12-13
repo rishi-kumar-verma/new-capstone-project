@@ -1,0 +1,6 @@
+apiVersion: v2
+name: brokerflow-nexus
+description: BrokerFlow Nexus Zero-Java Polyglot Brokerage Platform
+type: application
+version: 1.0.0
+appVersion: "1.0.0"

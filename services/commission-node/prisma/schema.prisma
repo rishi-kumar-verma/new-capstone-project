@@ -1,0 +1,42 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model CommissionPlan {
+  id             String    @id @db.Uuid
+  planName       String    @map("plan_name")
+  effectiveStart DateTime  @map("effective_start") @db.Date
+  effectiveEnd   DateTime? @map("effective_end") @db.Date
+  brokerageSplit Decimal   @map("brokerage_split") @db.Decimal(10, 2)
+  agentSplit     Decimal   @map("agent_split") @db.Decimal(10, 2)
+  teamSplit      Decimal   @map("team_split") @db.Decimal(10, 2)
+  capAmount      Decimal   @map("cap_amount") @db.Decimal(18, 2)
+
+  @@map("commission_plans")
+}
+
+model Calculation {
+  id              String   @id @db.Uuid
+  transactionId   String   @map("transaction_id") @db.Uuid
+  grossCommission Decimal  @map("gross_commission") @db.Decimal(18, 2)
+  brokerageAmount Decimal  @map("brokerage_amount") @db.Decimal(18, 2)
+  agentAmount     Decimal  @map("agent_amount") @db.Decimal(18, 2)
+  teamAmount      Decimal  @map("team_amount") @db.Decimal(18, 2)
+  calculatedAt    DateTime @default(now()) @map("calculated_at")
+
+  @@map("calculations")
+}
+
+model Payout {
+  id              String    @id @db.Uuid
+  calculationId   String    @map("calculation_id") @db.Uuid
+  recipientId     String    @map("recipient_id") @db.Uuid
+  amount          Decimal   @db.Decimal(18, 2)
+  approvalStatus  String    @default("PENDING") @map("approval_status")
+  approvedBy      String?   @map("approved_by") @db.Uuid
+  approvedAt      DateTime? @map("approved_at")
+  payoutReference String?   @map("payout_reference")
+
+  @@map("payouts")
+}

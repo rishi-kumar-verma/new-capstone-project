@@ -1,0 +1,15 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: brokerflow-services
+    static_configs:
+      - targets:
+          - api-gateway:8080
+          - identity-node:5001
+          - transaction-go:5002
+          - compliance-node:5003
+          - property-go:5004
+          - partner-python:5005
+          - commission-node:5006
+          - backoffice-go:5007

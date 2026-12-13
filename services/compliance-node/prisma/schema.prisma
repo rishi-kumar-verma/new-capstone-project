@@ -1,0 +1,52 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Document {
+  id            String   @id @db.Uuid
+  transactionId String   @map("transaction_id") @db.Uuid
+  documentType  String   @map("document_type")
+  version       Int      @default(1)
+  fileName      String   @map("file_name")
+  checksum      String
+  storagePath   String   @map("storage_path")
+  uploadedBy    String?  @map("uploaded_by") @db.Uuid
+  esignStatus   String?  @default("PENDING") @map("esign_status")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  @@map("documents")
+}
+
+model Review {
+  id            String   @id @db.Uuid
+  transactionId String   @map("transaction_id") @db.Uuid
+  reviewerId    String?  @map("reviewer_id") @db.Uuid
+  reviewStatus  String   @map("review_status")
+  comments      String?
+  reviewedAt    DateTime @default(now()) @map("reviewed_at")
+
+  @@map("reviews")
+}
+
+model Checklist {
+  id            String    @id @db.Uuid
+  transactionId String    @map("transaction_id") @db.Uuid
+  itemName      String    @map("item_name")
+  required      Boolean   @default(true)
+  completed     Boolean   @default(false)
+  completedAt   DateTime? @map("completed_at")
+
+  @@map("checklists")
+}
+
+model AuditEvent {
+  id            String   @id @db.Uuid
+  transactionId String   @map("transaction_id") @db.Uuid
+  actorId       String?  @map("actor_id") @db.Uuid
+  eventType     String   @map("event_type")
+  details       Json     @default("{}")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  @@map("audit_events")
+}

@@ -1,0 +1,14 @@
+{
+  "name": "brokerflow-nexus",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Enterprise Real Estate Brokerage Transaction Management Platform (Zero-Java Polyglot Monorepo)",
+  "scripts": {
+    "dev": "node scripts/dev-local.mjs",
+    "verify:contracts": "node tests/contract/verify_contracts.mjs",
+    "test:node": "node --test services/identity-node/tests/*.test.js services/compliance-node/tests/*.test.js services/commission-node/tests/*.test.js platform/gateway/tests/*.test.js",
+    "dev:ui": "npm --prefix apps/web-hydra run dev",
+    "build:ui": "npm --prefix apps/web-hydra run build"
+  }
+}
